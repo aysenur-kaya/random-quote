@@ -1,33 +1,28 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const addBtn = document.getElementById("addBtn");
-  const taskInput = document.getElementById("taskInput");
-  const taskList = document.getElementById("taskList");
+const quotes = [
+  { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+  { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+  { text: "Do not go where the path may lead, go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson" },
+  { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+  { text: "Happiness depends upon ourselves.", author: "Aristotle" }
+];
 
-  // Görev ekleme
-  addBtn.addEventListener("click", () => {
-    const taskText = taskInput.value.trim();
-    if (taskText === "") return;
+function getRandomQuote() {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  const quote = quotes[randomIndex];
 
-    const li = document.createElement("li");
-    li.textContent = taskText;
+  document.getElementById("quote").innerText = `"${quote.text}"`;
+  document.getElementById("author").innerText = `- ${quote.author}`;
 
-    // Tamamlandı işareti
-    li.addEventListener("click", () => {
-      li.classList.toggle("completed");
-    });
+  // Rastgele arka plan rengi oluştur
+  const randomColor = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+  document.body.style.backgroundColor = randomColor;
+}
+const tweetBtn = document.getElementById("tweetBtn");
 
-    // Silme butonu
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Sil";
-    deleteBtn.classList.add("delete-btn");
-    deleteBtn.addEventListener("click", (e) => {
-      e.stopPropagation(); // tamamlandı işaretlemesini engelle
-      li.remove();
-    });
-
-    li.appendChild(deleteBtn);
-    taskList.appendChild(li);
-
-    taskInput.value = ""; // input temizlensin
-  });
+tweetBtn.addEventListener("click", () => {
+  const quoteText = document.getElementById("quote").innerText;
+  const authorText = document.getElementById("author").innerText;
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(quoteText + " " + authorText)}`;
+  window.open(tweetUrl, "_blank");
 });
+
